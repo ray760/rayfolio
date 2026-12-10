@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.title}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap bar__inner">
+        <a class="bar__name" href="/">RR</a>
+        <nav aria-label="Main">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          {site.resumeUrl && <a class="btn btn--small" href={site.resumeUrl}>Resume</a>}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap foot__inner">
+        <p>&copy; {new Date().getFullYear()} {site.name}</p>
+        <p>Built with Astro. <a href="/work/rebuild/">How this site was rebuilt</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip:focus {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    width: auto;
+    height: auto;
+    clip: auto;
+    padding: 0.5rem 1rem;
+    background: var(--ink);
+    color: var(--bg);
+    z-index: 10;
+  }
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.75rem;
+  }
+  .bar__name {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    font-weight: 500;
+  }
+  nav a:not(.btn) {
+    text-decoration: none;
+  }
+  .btn--small {
+    padding: 0.45em 1em;
+    font-size: 0.9rem;
+  }
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding-block: 2rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .foot__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .foot p {
+    margin: 0;
+  }
+</style>

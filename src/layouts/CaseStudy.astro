@@ -1,0 +1,49 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  kicker: string;
+  summary: string;
+}
+
+const { title, kicker, summary } = Astro.props;
+---
+
+<Base title={title} description={summary}>
+  <article class="wrap case">
+    <a class="case__back" href="/#work">← All work</a>
+    <p class="eyebrow">{kicker}</p>
+    <h1 class="case__title">{title}</h1>
+    <p class="case__summary">{summary}</p>
+    <div class="case__body">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .case {
+    padding-block: var(--section);
+    max-width: 46rem;
+  }
+  .case__back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .case__title {
+    font-size: var(--step-2);
+    letter-spacing: -0.02em;
+  }
+  .case__summary {
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .case__body :global(h2) {
+    font-size: var(--step-1);
+    margin-top: 3rem;
+  }
+</style>

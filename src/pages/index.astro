@@ -1,0 +1,270 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { site, principles, experience } from '../data/site';
+import { currentRole, proof } from '../data/current-role';
+
+const work = [
+  {
+    href: '/work/tecton/',
+    kicker: `${currentRole.company} · ${currentRole.product}`,
+    title: 'Modernizing a banking design system',
+    summary: `Product Owner for ${currentRole.product}, ${currentRole.productDescription}.`,
+  },
+  {
+    href: '/work/rebuild/',
+    kicker: 'Personal project',
+    title: 'Running my own site rebuild like a product',
+    summary: 'Discovery in Miro, a GitHub backlog, AI as a teammate, and a measured launch.',
+  },
+];
+---
+
+<Base>
+  <Hero />
+
+  <section class="section" aria-labelledby="proof-title">
+    <div class="wrap">
+      <h2 id="proof-title" class="eyebrow">Proof</h2>
+      <ul class="proof">
+        {proof.map((p) => (
+          <li>
+            <span class="proof__value">{p.value}</span>
+            <span class="proof__label">{p.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="work" class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-title" class="section-title">Outcomes, and <span class="serif">how I got there</span>.</h2>
+      <ul class="cards">
+        {work.map((w) => (
+          <li class="card">
+            <a href={w.href}>
+              <span class="card__kicker">{w.kicker}</span>
+              <h3 class="card__title">{w.title}</h3>
+              <p class="card__summary">{w.summary}</p>
+              <span class="card__cta" aria-hidden="true">Read the case study →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">How I work</p>
+      <h2 id="how-title" class="section-title">Product thinking with <span class="serif">a builder's eye</span>.</h2>
+      <ol class="principles">
+        {principles.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2 id="about-title" class="section-title">Ten years of building, <span class="serif">now owning the product</span>.</h2>
+        <ul class="timeline">
+          {experience.map((e) => (
+            <li>
+              <span class="timeline__years">{e.years}</span>
+              <span class="timeline__org">{e.org}</span>
+              <span class="timeline__role">{e.role}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="certs">PSPO and PSM certified (Scrum.org). BFA, Computer Graphics Design.</p>
+      </div>
+      <div class="contact">
+        <p class="eyebrow">About</p>
+        <!-- TODO(Ray): replace with your own three sentences. -->
+        <p>Born and raised in Brooklyn, now living in the DMV. Husband and father of two boys.</p>
+        <ul class="contact__links">
+          <li><a href={`mailto:${site.email}`}>Email</a></li>
+          <li><a href={site.linkedin}>LinkedIn</a></li>
+          {site.resumeUrl && <li><a href={site.resumeUrl} download>Resume</a></li>}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .proof,
+  .cards,
+  .principles,
+  .timeline,
+  .contact__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .proof {
+    display: grid;
+    gap: var(--space);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .proof li {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .proof__value {
+    font-size: var(--step-hero);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  .proof__label {
+    max-width: 26ch;
+    color: var(--ink-soft);
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--space);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  }
+
+  .card a {
+    display: grid;
+    gap: 0.75rem;
+    height: 100%;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border: 1.5px solid var(--ink);
+    border-radius: 1.25rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card a:hover {
+    color: inherit;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0 var(--ink);
+  }
+
+  .card__kicker {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .card__title {
+    font-size: var(--step-2);
+    letter-spacing: -0.02em;
+  }
+
+  .card__summary {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .card__cta {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .principles {
+    display: grid;
+    gap: var(--space);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    counter-reset: p;
+  }
+
+  .principles li {
+    counter-increment: p;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 1rem;
+  }
+
+  .principles li::before {
+    content: '0' counter(p);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+
+  .principles h3 {
+    font-size: var(--step-1);
+    margin: 0.5rem 0;
+  }
+
+  .principles p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .about {
+    display: grid;
+    gap: calc(var(--space) * 2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.25rem 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .timeline__years {
+    grid-row: span 2;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  .timeline__org {
+    font-weight: 700;
+  }
+
+  .timeline__role {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 30rem) {
+    .timeline li {
+      grid-template-columns: 1fr;
+    }
+    .timeline__years {
+      grid-row: auto;
+    }
+  }
+
+  .certs {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .contact {
+    align-self: end;
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+</style>
