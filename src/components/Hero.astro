@@ -1,0 +1,134 @@
+---
+import { site } from '../data/site';
+---
+
+<!--
+  The signature moment: the hero opens the way the old site did
+  (FRONTEND DEVELOPER) and swaps once to PRODUCT OWNER.
+  Screen readers only hear the final title. People who prefer
+  reduced motion see the final state with no animation.
+-->
+<section class="hero wrap" aria-labelledby="hero-title">
+  <h1 id="hero-title" class="hero__title">
+    <span class="hero__name">{site.name}</span>
+    <span class="visually-hidden">, {site.title}</span>
+    <span class="hero__swap hero__swap--slim" aria-hidden="true">
+      <span class="hero__old">Frontend</span>
+      <span class="hero__new">Product</span>
+    </span>
+    <span class="hero__swap hero__swap--bold" aria-hidden="true">
+      <span class="hero__old">Developer</span>
+      <span class="hero__new">Owner</span>
+    </span>
+  </h1>
+
+  <p class="hero__focus">
+    {site.focus}. <span class="serif">{site.tagline}</span>
+  </p>
+
+  <div class="hero__actions">
+    <a class="btn btn--primary" href="#work">View my work</a>
+    {site.resumeUrl && <a class="btn" href={site.resumeUrl} download>Download resume</a>}
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: min(calc(100svh - 3.75rem), 52rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--section);
+  }
+
+  .hero__title {
+    display: grid;
+    font-size: var(--step-hero);
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  .hero__name {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__swap {
+    display: grid; /* stacks old and new words in the same cell */
+    letter-spacing: 0.32em;
+  }
+
+  .hero__swap--slim {
+    font-weight: 200;
+  }
+
+  .hero__swap--bold {
+    font-weight: 800;
+  }
+
+  .hero__swap > span {
+    grid-area: 1 / 1;
+  }
+
+  .hero__old {
+    animation: out 0.6s cubic-bezier(0.7, 0, 0.3, 1) 1.4s both;
+  }
+
+  .hero__new {
+    color: var(--accent);
+    animation: in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.8s both;
+  }
+
+  .hero__swap--bold .hero__old {
+    animation-delay: 1.55s;
+  }
+
+  .hero__swap--bold .hero__new {
+    animation-delay: 1.95s;
+  }
+
+  @keyframes out {
+    to {
+      opacity: 0;
+      transform: translateY(-0.4em);
+      filter: blur(6px);
+    }
+  }
+
+  @keyframes in {
+    from {
+      opacity: 0;
+      transform: translateY(0.4em);
+      filter: blur(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__old {
+      display: none;
+    }
+    .hero__new {
+      animation: none;
+    }
+  }
+
+  .hero__focus {
+    margin: calc(var(--space) * 1.25) 0 0;
+    max-width: 38ch;
+    font-size: var(--step-1);
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+
+  .hero__focus .serif {
+    color: var(--ink);
+    font-size: 1.1em;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: calc(var(--space) * 1.25);
+  }
+</style>
